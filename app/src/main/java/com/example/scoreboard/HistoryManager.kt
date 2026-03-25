@@ -28,6 +28,7 @@ object HistoryManager {
     }
 
     fun clearHistory(context: Context) {
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().clear().apply()
+        val prefs = context.getSharedPreferences("game_history", Context.MODE_PRIVATE)
+        prefs.edit().remove("history_list").apply()
     }
 }

@@ -14,6 +14,7 @@
         android:orientation="horizontal">
 
         <LinearLayout
+            android:id="@+id/layoutTimeA"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -32,6 +33,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:gravity="center"
                     android:background="@android:color/transparent"
                     android:fontFamily="sans-serif-black"
                     android:hint="CASA"
@@ -75,6 +77,17 @@
                 android:textColor="#121212"
                 android:textSize="20sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWinnerA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="VENCEDOR!"
+                android:textColor="#121212"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
 
         <View
@@ -83,6 +96,7 @@
             android:background="#FFFFFF" />
 
         <LinearLayout
+            android:id="@+id/layoutTimeB"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -101,6 +115,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:gravity="center"
                     android:background="@android:color/transparent"
                     android:fontFamily="sans-serif-black"
                     android:hint="VISITANTE"
@@ -145,6 +160,17 @@
                 android:textColor="#FF8C00"
                 android:textSize="20sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWinnerB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="VENCEDOR!"
+                android:textColor="#FF8C00"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 
