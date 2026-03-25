@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -6,32 +7,53 @@
     android:orientation="vertical"
     android:padding="32dp">
 
-    <TextView
+    <RelativeLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="PLACAR DE"
-        android:textColor="#FFFFFF"
-        android:textSize="24sp" />
+        android:layout_marginBottom="64dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BASQUETE"
-        android:textColor="#FF8C00"
-        android:textSize="48sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="64dp" />
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="match_parent"
+            android:layout_height="425dp"
+            android:alpha="0.3"
+            android:scaleType="centerCrop"
+            android:src="@drawable/basketball" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PLACAR DE"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BASQUETE"
+                android:textColor="#FF8C00"
+                android:textSize="48sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
 
     <Button
         android:id="@+id/btnNewMatch"
         android:layout_width="match_parent"
         android:layout_height="70dp"
+        android:layout_marginBottom="16dp"
         android:backgroundTint="#FF8C00"
         android:text="NOVA PARTIDA"
         android:textColor="#121212"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
+        android:textStyle="bold" />
 
     <Button
         android:id="@+id/btnHistory"
