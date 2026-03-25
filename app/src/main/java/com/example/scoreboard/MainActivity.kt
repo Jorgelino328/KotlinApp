@@ -10,9 +10,13 @@ class MainActivity : AppCompatActivity() {
 
     private var pontuacaoTimeA: Int = 0
     private var pontuacaoTimeB: Int = 0
+    private var faltasA: Int = 0
+    private var faltasB: Int = 0
 
     private lateinit var pTimeA: TextView
     private lateinit var pTimeB: TextView
+    private lateinit var textFaltasA: TextView
+    private lateinit var textFaltasB: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,42 +24,51 @@ class MainActivity : AppCompatActivity() {
 
         pTimeA = findViewById(R.id.placarTimeA)
         pTimeB = findViewById(R.id.placarTimeB)
+        textFaltasA = findViewById(R.id.faltasTimeA)
+        textFaltasB = findViewById(R.id.faltasTimeB)
 
-        val bTresA: Button = findViewById(R.id.tresPontosA)
-        val bDoisA: Button = findViewById(R.id.doisPontosA)
-        val bLivreA: Button = findViewById(R.id.tiroLivreA)
+        findViewById<Button>(R.id.tresPontosA).setOnClickListener { adicionarPontos(3, "A") }
+        findViewById<Button>(R.id.doisPontosA).setOnClickListener { adicionarPontos(2, "A") }
+        findViewById<Button>(R.id.tiroLivreA).setOnClickListener { adicionarPontos(1, "A") }
+        findViewById<Button>(R.id.tresPontosB).setOnClickListener { adicionarPontos(3, "B") }
+        findViewById<Button>(R.id.doisPontosB).setOnClickListener { adicionarPontos(2, "B") }
+        findViewById<Button>(R.id.tiroLivreB).setOnClickListener { adicionarPontos(1, "B") }
 
-        bTresA.setOnClickListener { adicionarPontos(3, "A") }
-        bDoisA.setOnClickListener { adicionarPontos(2, "A") }
-        bLivreA.setOnClickListener { adicionarPontos(1, "A") }
+        findViewById<Button>(R.id.btnFaltaA).setOnClickListener {
+            faltasA++
+            textFaltasA.text = "Faltas: $faltasA"
+        }
+        findViewById<Button>(R.id.btnFaltaB).setOnClickListener {
+            faltasB++
+            textFaltasB.text = "Faltas: $faltasB"
+        }
 
-        val bTresB: Button = findViewById(R.id.tresPontosB)
-        val bDoisB: Button = findViewById(R.id.doisPontosB)
-        val bLivreB: Button = findViewById(R.id.tiroLivreB)
-
-        bTresB.setOnClickListener { adicionarPontos(3, "B") }
-        bDoisB.setOnClickListener { adicionarPontos(2, "B") }
-        bLivreB.setOnClickListener { adicionarPontos(1, "B") }
-
-        val bReiniciar: Button = findViewById(R.id.reiniciarPartida)
-        bReiniciar.setOnClickListener { reiniciarPartida() }
+        findViewById<Button>(R.id.reiniciarPartida).setOnClickListener { reiniciarPartida() }
     }
 
     fun adicionarPontos(pontos: Int, time: String) {
         if (time == "A") {
             pontuacaoTimeA += pontos
             pTimeA.text = pontuacaoTimeA.toString()
+            checkWinner(pontuacaoTimeA, "Time A")
         } else {
             pontuacaoTimeB += pontos
             pTimeB.text = pontuacaoTimeB.toString()
+            checkWinner(pontuacaoTimeB, "Time B")
+        }
+    }
+
+    private fun checkWinner(score: Int, teamName: String) {
+        if (score >= 21) {
+            Toast.makeText(this, "Vitória do $teamName!", Toast.LENGTH_LONG).show()
+            reiniciarPartida()
         }
     }
 
     fun reiniciarPartida() {
-        pontuacaoTimeA = 0
-        pontuacaoTimeB = 0
-        pTimeA.text = "0"
-        pTimeB.text = "0"
-        Toast.makeText(this, "Placar reiniciado", Toast.LENGTH_SHORT).show()
+        pontuacaoTimeA = 0; pontuacaoTimeB = 0; faltasA = 0; faltasB = 0
+        pTimeA.text = "0"; pTimeB.text = "0"
+        textFaltasA.text = "Faltas: 0"; textFaltasB.text = "Faltas: 0"
+        Toast.makeText(this, "Placar Zerado", Toast.LENGTH_SHORT).show()
     }
 }
