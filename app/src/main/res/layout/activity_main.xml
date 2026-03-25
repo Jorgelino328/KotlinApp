@@ -4,142 +4,174 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#121212"
     tools:context=".MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/reiniciarPartida"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:background="#FF8C00"
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:padding="8dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/timeA"
-                    android:layout_width="wrap_content"
+                <EditText
+                    android:id="@+id/editTimeA"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Time A"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif"/>
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-black"
+                    android:hint="TIME DA CASA"
+                    android:inputType="textCapCharacters"
+                    android:textColor="#121212"
+                    android:textSize="22sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFaltaA"
-                    style="@style/Widget.MaterialComponents.Button.Icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:icon="@drawable/ic_flag"
-                    app:iconTint="@android:color/white"
-                    app:backgroundTint="#FF5252"
-                    android:padding="0dp"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"/>
+                    app:iconPadding="0dp"
+                    app:iconSize="32dp"
+                    app:iconTint="#B22222" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/placarTimeA"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="monospace"
                 android:gravity="center"
-                android:padding="4dp"
                 android:text="0"
-                android:textSize="54sp"
-                android:fontFamily="sans-serif"/>
+                android:textColor="#121212"
+                android:textSize="80sp"
+                android:textStyle="bold" />
 
-            <Button android:id="@+id/tresPontosA" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="+3 PONTOS" />
-            <Button android:id="@+id/doisPontosA" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="+2 PONTOS" />
-            <Button android:id="@+id/tiroLivreA" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="Tiro Livre" />
+            <Button android:id="@+id/tresPontosA" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#121212" android:text="+3 PONTOS" android:textSize="16sp" />
+            <Button android:id="@+id/doisPontosA" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#121212" android:text="+2 PONTOS" android:textSize="16sp" />
+            <Button android:id="@+id/tiroLivreA" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#121212" android:text="TIRO LIVRE" android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/faltasTimeA"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:padding="8dp"
-                android:text="Faltas: 0"
-                android:textSize="18sp" />
+                android:text="FALTAS: 0"
+                android:textColor="#121212"
+                android:textSize="20sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <View android:layout_width="1dp" android:layout_height="match_parent" android:background="@android:color/darker_gray" android:layout_marginTop="16dp"/>
+        <View
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:background="#FFFFFF" />
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:background="#121212"
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:padding="8dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/timeB"
-                    android:layout_width="wrap_content"
+                <EditText
+                    android:id="@+id/editTimeB"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Time B"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif"/>
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-black"
+                    android:hint="VISITANTE"
+                    android:textColorHint="#80FF8C00"
+                    android:inputType="textCapCharacters"
+                    android:textColor="#FF8C00"
+                    android:textSize="22sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFaltaB"
-                    style="@style/Widget.MaterialComponents.Button.Icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:icon="@drawable/ic_flag"
-                    app:iconTint="@android:color/white"
-                    app:backgroundTint="#FF5252"
-                    android:padding="0dp"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"/>
+                    app:iconPadding="0dp"
+                    app:iconSize="32dp"
+                    app:iconTint="#FF0000" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/placarTimeB"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="monospace"
                 android:gravity="center"
-                android:padding="4dp"
                 android:text="0"
-                android:textSize="54sp"
-                android:fontFamily="sans-serif"/>
+                android:textColor="#FF8C00"
+                android:textSize="80sp"
+                android:textStyle="bold" />
 
-            <Button android:id="@+id/tresPontosB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="+3 PONTOS" />
-            <Button android:id="@+id/doisPontosB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="+2 PONTOS" />
-            <Button android:id="@+id/tiroLivreB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:text="Tiro Livre" />
+            <Button android:id="@+id/tresPontosB" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#FF8C00" android:text="+3 PONTOS" android:textColor="#121212" android:textSize="16sp" />
+            <Button android:id="@+id/doisPontosB" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#FF8C00" android:text="+2 PONTOS" android:textColor="#121212" android:textSize="16sp" />
+            <Button android:id="@+id/tiroLivreB" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:backgroundTint="#FF8C00" android:text="TIRO LIVRE" android:textColor="#121212" android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/faltasTimeB"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:padding="8dp"
-                android:text="Faltas: 0"
-                android:textSize="18sp" />
+                android:text="FALTAS: 0"
+                android:textColor="#FF8C00"
+                android:textSize="20sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnSair"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="90dp"
+        android:contentDescription="Voltar ao Menu"
+        app:backgroundTint="#FF8C00"
+        app:fabSize="normal"
+        app:srcCompat="@drawable/ic_arrow_back"
+        app:tint="#121212" />
 
     <Button
         android:id="@+id/reiniciarPartida"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Reiniciar Partida"
+        android:layout_height="64dp"
         android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_margin="32dp"/>
+        android:layout_margin="16dp"
+        android:backgroundTint="#FF0000"
+        android:text="REINICIAR PARTIDA"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
 </RelativeLayout>
